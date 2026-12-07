@@ -1,0 +1,12 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+@property --accent  { syntax: '<color>'; inherits: true; initial-value: #7c6cf0; }
+@property --accent2 { syntax: '<color>'; inherits: true; initial-value: #f59ec0; }
+@property --on      { syntax: '<color>'; inherits: true; initial-value: #ffffff; }
+:root { --base: #fafaf8; --ink: #14141a; transition: --accent .9s ease, --accent2 .9s ease, --on .9s ease; }
+.dark { --base: #0e0e12; --ink: #f3f3f1; }
+body { background: color-mix(in srgb, var(--accent) 7%, var(--base)); color: var(--ink); font-family: var(--font-sans), system-ui, sans-serif; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.drift { background: linear-gradient(120deg, var(--accent), var(--accent2), var(--accent)); background-size: 300% 300%; animation: drift 24s ease-in-out infinite; }
+@keyframes drift { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes cue { 0%,100% { transform: translateY(0); opacity: .4; } 50% { transform: translateY(8px); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .drift, .cue { animation: none !important; } }
